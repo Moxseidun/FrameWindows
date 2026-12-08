@@ -14,4 +14,6 @@ jobs:
       - name: Build mod
         uses: geode-sdk/build-geode-mod@main
         with:
+          sdk: 5.11.2
           target: android64
+          configure-args: -DGEODE_TARGET_PLATFORM=Android64
