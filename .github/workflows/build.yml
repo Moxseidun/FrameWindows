@@ -9,11 +9,14 @@ jobs:
   build:
     name: Build Android64
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/geode-sdk/geode:android64-v5.11.2
     steps:
       - uses: actions/checkout@v4
-      - name: Build mod
-        uses: geode-sdk/build-geode-mod@main
+      - name: Build Mod
+        run: geode build
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
         with:
-          sdk: 5.11.2
-          target: android64
-          configure-args: -DGEODE_TARGET_PLATFORM=Android64
+          name: FrameWindows-Android64
+          path: build/*.geode
