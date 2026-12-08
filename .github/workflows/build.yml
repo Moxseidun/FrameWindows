@@ -10,7 +10,7 @@ jobs:
     name: Build Android64
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/geode-sdk/geode:android64-v5.11.2
+      image: ghcr.io/geode-sdk/geode:android-5.11.2
     steps:
       - uses: actions/checkout@v4
       - name: Build Mod
