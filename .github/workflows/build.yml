@@ -9,10 +9,24 @@ jobs:
   build:
     name: Build Android64
     runs-on: ubuntu-latest
+    env:
+      ANDROID_NDK_ROOT: ${{ env.ANDROID_NDK_LATEST_HOME }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build Mod
-        uses: geode-sdk/build-geode-mod@v2
+
+      - name: Instalar Geode CLI y SDK 5.11.2
+        run: |
+          curl -L https://github.com -o cli.zip
+          unzip -o cli.zip -d /usr/local/bin
+          chmod +x /usr/local/bin/geode
+          geode config set sdk-path ~/geode-sdk
+          geode sdk install v5.11.2
+
+      - name: Compilar Mod (Android64)
+        run: geode build -p android64
+
+      - name: Subir archivo .geode
+        uses: actions/upload-artifact@v4
         with:
-          target: Android64
-          sdk: 5.11.2
+          name: FrameWindows-Android64
+          path: build/*.geode
