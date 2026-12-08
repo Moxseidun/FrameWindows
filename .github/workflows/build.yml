@@ -12,12 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build Mod
-        uses: geode-sdk/build-geode-mod@v1
+        uses: geode-sdk/build-geode-mod@v2
         with:
           target: Android64
           sdk: 5.11.2
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: FrameWindows-Android64
-          path: build/*.geode
